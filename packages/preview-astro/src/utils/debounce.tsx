@@ -2,7 +2,7 @@
 export function debounce<T extends (...args: any[]) => any>(
   callback: T,
   delay: number,
-): (this: ThisParameterType<T>,...args: Parameters<T>) => void {
+): (this: ThisParameterType<T>, ...args: Parameters<T>) => void {
   let timeoutId: ReturnType<typeof setTimeout>;
 
   return function debounced(
