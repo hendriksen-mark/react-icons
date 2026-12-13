@@ -817,7 +817,7 @@ export const icons: IconDefinition[] = [
       remoteDir: "svg/",
       url: "https://github.com/selfhst/icons.git",
       branch: "main",
-      hash: "995fdddffce4078b2670319133c8ca1983a2c508",
+      hash: "797625b8ebb238ac5e3945835c53d22eca8205ed",
     },
   },
 ];
