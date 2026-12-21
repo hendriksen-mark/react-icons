@@ -60,7 +60,13 @@ jobs:
           removeArtifacts: true
           prerelease: ${{ contains(github.ref, 'snapshot') }}
         if: startsWith(github.ref, 'refs/tags/')
+      - name: Stage npm publish
+        run: npx -y npm@^11.18.0 stage publish
+        working-directory: packages/_react-icons_all
+        if: startsWith(github.ref, 'refs/tags/')
       - name: Publish to npm
+        working-directory: packages/_react-icons_all
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           npm pkg set 'name=@markhhh/react-icons' 'repository.url=git+https://github.com/hendriksen-mark/react-icons.git'
           if [[ "${GITHUB_REF}" == *snapshot* ]]; then
@@ -68,10 +74,6 @@ jobs:
           else
             npx -y npm@^11.18.0 publish --access public
           fi
-      - name: Stage npm publish
-        run: npx -y npm@^11.18.0 stage publish
-        working-directory: packages/_react-icons_all
-        if: startsWith(github.ref, 'refs/tags/')
 
   deploy-pages:
     if: github.ref == 'refs/heads/master'
